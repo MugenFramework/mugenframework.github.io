@@ -114,17 +114,26 @@ const baseComponents = {
   ),
   img: ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
     const isSvgLogo = typeof src === 'string' && src.endsWith('.svg')
+    const isBanner = typeof src === 'string' && src.includes('/blog/')
     return (
-      <span style={{ display: 'block', margin: '1.5rem 0 1rem', textAlign: 'center' }}>
+      <span
+        style={{
+          display: 'block',
+          margin: isBanner ? '0 0 1.75rem' : '1.5rem 0 1rem',
+          textAlign: 'center',
+        }}
+      >
         <img
           src={src}
           alt={alt}
           {...props}
           style={{
             display: 'inline-block',
-            width: isSvgLogo ? '72px' : undefined,
+            width: isSvgLogo ? '72px' : isBanner ? '100%' : undefined,
             maxWidth: '100%',
             height: 'auto',
+            border: isBanner ? '1px solid var(--mu-border)' : undefined,
+            borderRadius: isBanner ? '2px' : undefined,
           }}
         />
       </span>

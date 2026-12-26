@@ -24,6 +24,9 @@ export async function generateMetadata({ params }: Props) {
       description: post.description,
       publishedTime: post.date,
       authors: post.author ? [post.author] : undefined,
+      ...(slug === 'mugen-v0.2-release'
+        ? { images: ['/blog/mugen-v0-2-cerisiers-banner.png'] }
+        : {}),
     },
     twitter: {
       card: 'summary',
@@ -33,10 +36,18 @@ export async function generateMetadata({ params }: Props) {
   }
 }
 
+const BLOG_BANNERS: Record<string, { src: string; alt: string }> = {
+  'mugen-v0.2-release': {
+    src: '/blog/mugen-v0-2-cerisiers-banner.png',
+    alt: 'Mugen C2 client session view, neon cherry blossom theme',
+  },
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getBlogPost(slug)
   if (!post) notFound()
+  const banner = BLOG_BANNERS[slug]
 
   return (
     <>
@@ -46,6 +57,21 @@ export default async function BlogPostPage({ params }: Props) {
         margin: '0 auto',
         padding: 'calc(var(--navbar-height) + 3rem) 2rem 5rem',
       }}>
+        {banner && (
+          <figure style={{ margin: '0 0 1.75rem' }}>
+            <img
+              src={banner.src}
+              alt={banner.alt}
+              style={{
+                display: 'block',
+                width: '100%',
+                height: 'auto',
+                border: '1px solid var(--mu-border)',
+                borderRadius: '2px',
+              }}
+            />
+          </figure>
+        )}
         <h1 style={{
           fontFamily: "'Space Mono', monospace",
           fontSize: '1.4rem',
