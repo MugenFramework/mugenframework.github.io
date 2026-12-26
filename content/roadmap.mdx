@@ -9,78 +9,128 @@ This is a living document. Nothing here is a commitment.
 
 ## v0.1 - *The Fragrant Flower Blooms With Dignity* ✓
 
-> Initial release. Establishes the framework foundation: full Havoc rebrand, new Linux agent, loot manager, Python API, Mugen UI.
+> Shipped **2026**. Community continuation of the last public Havoc GPL-3.0 tree: full rebrand, **Tengu** Linux agent, multi-transport C2, Python modules, Qt operator UI. Demon (Windows) remains the Havoc implant under new IDs and build tooling.
 
-### Core / Framework
+[Release notes (blog)](/blog/mugen-v0-1-release) · [GitHub release v0.1.4](https://github.com/MugenFramework/Mugen/releases/tag/The-Fragrant-Flower-Blooms-With-Dignity-v0.1.4) · framework [RELEASE.md](https://github.com/MugenFramework/Mugen/blob/main/RELEASE.md) (includes later patch entries)
 
-- [x] Full Havoc -> Mugen rebrand - manga theme, name, Python module
-- [x] Themes - Mugen (sakura pink) + Havoc Classic (Dracula), switchable from navbar, persisted via QSettings
-- [x] Agent ID prefixes - `DN-XXXXXXXX` for Demon, `TU-XXXXXXXX` for Tengu
-- [x] `make rebuild` - recompile teamserver + client without wiping cmake cache
-- [x] DEADBEEF magic bytes randomization - unique value per server instance
-- [x] djb2 HASH_KEY randomization - unique value per payload build
-- [x] DLL export function name randomization - replaces the static `Start` signature per build
+**Ecosystem (v0.1 launch):** besides [Mugen](https://github.com/MugenFramework/Mugen), the [MugenFramework](https://github.com/MugenFramework) org published **Modules**, **havoc-py**, reference agents **Talon** (Windows) and **Karasu** (Linux), and docs on this site.
 
-### Tengu - Linux agent
+### Core / framework
 
-- [x] HTTP/HTTPS C2, configurable sleep + jitter, configurable User-Agent
-- [x] Base commands: `shell`, `sleep`, `exit`, `pwd`, `ls`, `cd`, `cat`, `download`, `upload`, `mkdir`, `rm`, `cp`, `chmod`
-- [x] Process management: `ps`, `kill`
-- [x] Identity: `whoami` (uid/euid, groups, capabilities, sudo, TTY), `id`, `env`
-- [x] Network recon: `netstat`, `arp`, `route`, `ifconfig` - parsed from `/proc`, no external binary
-- [x] Port scanner - TCP connect scan, IP or CIDR, 64 parallel connections
-- [x] Credential harvester - SSH keys, cloud tokens (AWS/GCP/Azure), shell history, git, docker, kube, shadow (`harvest`)
-- [x] Process memory scan - `/proc/<pid>/mem` without ptrace, credential pattern matching (`procdump`)
-- [x] Keylogger - evdev raw input + X11 fallback, no external binary (`keylog`)
-- [x] In-memory ELF execution - `memfd_create`, zero disk writes (`memfd`)
-- [x] Persistence: `persist cron`, `persist systemd`, `persist bash`
-- [x] Screenshot: X11 (scrot), Wayland (grim), ImageMagick (import)
-- [x] SOCKS5 proxy over C2 channel
-- [x] Reverse port forward - `rportfwd add/rm/list`, bidirectional relay without SOCKS5
-- [x] ELF BOF loader - x86_64 in-process execution with full BeaconAPI; trampoline support for PLT32 relocations outside 32-bit range (`inline-execute` / `bof`)
-- [x] `info` - local session metadata, no round-trip
-- [x] `help` - tabular command list
-- [x] DNS C2 transport - TXT record polling, base32-encoded frames in QNAME labels
-- [x] DoH C2 transport - DNS-over-HTTPS POST `/dns-query`
-- [x] TCP transport - outbound TCP, cross-platform pivoting (Windows Demon -> Linux Tengu)
-- [x] ChaCha20 application-layer encryption - all frames encrypted post-INIT on all transports
-- [x] Kill date + working hours - configured at payload build time
-- [x] Explorer UI - process list + file explorer in Qt client
-- [x] Live privilege escalation detection - `whoami` updates euid-based username in session table and graph in real-time
-- [x] Proxy support - HTTP/SOCKS5 at build time, `HTTP_PROXY`/`HTTPS_PROXY` env var fallback, NTLM/Basic auth
-- [x] Sleep obfuscation - XOR-encrypts agent code pages (`PROT_NONE`) during sleep, decrypts via helper thread with pre-resolved libc pointers
-- [x] String obfuscation - per-build XOR key, pre-encrypted string constants injected at compile time via `SXOR` macro
-- [x] Privilege escalation recon - SUID/SGID scan, `sudo -l`, writable PATH dirs, processes with non-zero capabilities (`privesc`)
+- [x] Full Havoc -> Mugen rebrand - manga theme, `import mugen`, `import havoc` compatibility shim
+- [x] Themes - Mugen (sakura) + Havoc Classic (Dracula), navbar switch, QSettings persistence
+- [x] Agent ID prefixes:
 
-### Client UI
+```
+DN-XXXXXXXX    Demon (Windows)
+TU-XXXXXXXX    Tengu (Linux)
+```
 
-- [x] Manga dark theme (sakura pink) + Havoc Classic (Dracula) - switchable, persisted
-- [x] Dashboard - 4 stat cards (live/dead/total), last 8 credentials, last 8 downloads
-- [x] Session table with live health countdown (color-coded green/yellow/red)
-- [x] Console search (Ctrl+F) - highlight, navigation, match counter, Escape to close
-- [x] Session table query filter - space-separated tokens, named fields (`type:TU health:live user:root`)
-- [x] Session notes & tags - free-form annotations, tag column in session table, SQLite persistence
-- [x] Loot Manager - screenshots with inline viewer (zoom, fit, save), downloads, credentials
-- [x] Map view - world map with geolocated agents, live (pink) / dead (grey) dots
-- [x] Desktop notifications on agent check-in (tray icon + toast)
-- [x] Session graph edge labels - links display `ListenerName [TYPE]` for C2 edges and `pivot` for SMB pivot edges
+- [x] `make` / `make rebuild` - teamserver + Qt client; rebuild avoids wiping cmake cache
+- [x] Per-build artifact randomization - DEADBEEF magic (payload generation), djb2 `HASH_KEY`, randomized DLL export name (v0.1.4 fixed Demon hash constant regeneration)
+- [x] Artifact strings cleanup - fewer hardcoded Havoc strings in payloads (`demon.x64.dll`, obvious export names)
+- [x] Proxy support - listener proxy config; `HTTP_PROXY` / `HTTPS_PROXY`; NTLM/Basic (Demon + Tengu)
 
-### Python API
+### Demon (Windows, Havoc lineage)
 
-- [x] `import mugen` - full HavocFramework/Modules compatibility (`import havoc` also works)
-- [x] `RegisterTenguCommand` - Python commands scoped to Tengu sessions
-- [x] `RegisterCommand(agent="Tengu")` - alternative registration syntax
-- [x] `Packer` globally available without import
-- [x] `mugen.AddCredential()` - log credentials from scripts into the Loot Manager
-- [x] Module auto-loader - all `.py` from `~/.mugen/modules/` loaded at startup
-- [x] Proxy support - `HTTP_PROXY`/`HTTPS_PROXY` env awareness, NTLM proxy auth (Demon + Tengu)
+- [x] Inherited Havoc Demon - reflective DLL/EXE/service flows, BOF loader, SMB/TCP pivot, sleep obfuscation options, token and injection commands (see [Demon docs](/docs/agents/demon))
+- [x] Same teamserver and client as Tengu - shared listeners, graph, loot, Python dispatch
 
-### Teamserver
+### Tengu - Linux agent (new in v0.1)
 
-- [x] HTTP/HTTPS listeners
-- [x] DNS listener
-- [x] DoH listener
-- [x] TCP listener (cross-platform pivoting)
+C implant in C, no Python/curl on target. HTTP(S) C2 with configurable sleep, jitter, and User-Agent at build time.
+
+**Filesystem and process**
+
+- [x] `shell`, `sleep`, `exit`, `pwd`, `ls`, `cd`, `cat`, `download`, `upload`, `mkdir`, `rm`, `cp`, `chmod`
+- [x] `ps`, `kill`, `whoami` / `id` / `env`, local `info` and tabular `help`
+- [x] Qt **Process List** and **File Explorer** for Tengu sessions
+
+**Network (parsed from `/proc`, no external binaries)**
+
+- [x] `netstat`, `arp`, `route`, `ifconfig`
+- [x] Built-in TCP connect **portscan** (IP or CIDR, parallel connections)
+- [x] **SOCKS5** over the C2 channel
+- [x] **Reverse port forward** without SOCKS:
+
+```
+rportfwd add <local_port> <remote_host> <remote_port>
+rportfwd rm <id>
+rportfwd list
+```
+
+**Post-exploitation**
+
+- [x] `harvest` - SSH keys, cloud tokens, shell history, git/docker/kube artifacts, shadow (where readable)
+- [x] `procdump` - scan `/proc/<pid>/mem` for credential-like patterns without ptrace
+- [x] `keylog` - evdev input (X11 fallback)
+- [x] `memfd` - in-memory ELF via `memfd_create` (no disk write)
+- [x] `screenshot` - scrot / grim / ImageMagick
+- [x] `privesc` - SUID/SGID, `sudo -l`, PATH, capabilities
+- [x] **Live privesc hint** - session table username updates when `euid` changes after `whoami`
+
+**Persistence**
+
+```
+persist cron
+persist systemd
+persist bash
+```
+
+**ELF BOF loader** - in-process x86_64 `.o` with BeaconAPI; `bof` / `inline-execute` (PLT32 trampolines when needed).
+
+**Transports and crypto**
+
+- [x] HTTP / HTTPS listeners
+- [x] **DNS** - TXT polling, base32 frames in QNAME labels
+- [x] **DoH** - same framing over `POST /dns-query` (`application/dns-message`)
+- [x] **TCP pivot** - Demon parent listener, child outbound (Windows -> Linux works)
+- [x] **ChaCha20** app-layer encryption on all Tengu transports after INIT (per-build key)
+- [x] Kill date and working hours (payload build options)
+- [x] **Sleep obfuscation** - encrypt mapped code pages during sleep (Linux port of Ekko-style idea)
+- [x] **String obfuscation** - compile-time XOR (`SXOR`) with per-build key
+
+### Client UI (v0.1)
+
+- [x] Dashboard - live/dead/total counts, recent credentials and downloads
+- [x] Session table - health countdown (green/yellow/red), query filter (`type:TU`, `user:root`, …)
+- [x] Console **Ctrl+F** search with highlight and match counter
+- [x] Session **notes and tags** - column in table; stored in **client SQLite** in v0.1 ([v0.2](/docs/roadmap) moved these to the teamserver)
+- [x] **Loot Manager** - screenshots (inline viewer: zoom, fit, save), downloads, credentials tab with add/edit/remove
+- [x] **Map view** - ip-api.com geolocation (live/dead dots); **removed in v0.2** for privacy
+- [x] Desktop notifications on new callbacks (tray + toast)
+- [x] Session graph - edge labels `ListenerName [TYPE]` and `pivot` for SMB chains
+
+### Python API and modules
+
+```python
+import mugen   # or: import havoc
+
+mugen.RegisterTenguCommand(...)
+mugen.RegisterCommand(agent="Tengu", ...)
+mugen.AddCredential(...)
+```
+
+- [x] Global **Packer** without extra import
+- [x] **`mugen.Tengu`** helper class - `ConsoleWrite`, `Command` (BOF dispatch via `TenguCmds`)
+- [x] Auto-load modules from:
+
+```
+~/.mugen/modules/
+```
+
+- [x] [MugenFramework/Modules](https://github.com/MugenFramework/Modules) - Havoc module port (SituationalAwareness, RemoteOps, etc.) plus Tengu-oriented commands as they landed
+
+### Teamserver listeners (v0.1)
+
+- [x] HTTP / HTTPS
+- [x] DNS
+- [x] DoH
+- [x] TCP (pivot listener / child callback path)
+
+### v0.1 maintenance releases (same codename)
+
+Patch line on `main` before v0.2: **v0.1.1** through **v0.1.4** (build fixes, Tengu TCP pivot framing, Demon `HASH_KEY` regeneration, SMB/Ekko fixes, and related teamserver parse/crypto guards). Details in framework `RELEASE.md`.
 
 ---
 
