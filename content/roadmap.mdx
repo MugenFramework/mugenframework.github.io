@@ -197,20 +197,18 @@ v0.2 makes the framework **operational for multiple operators**: shared teamserv
 - [x] Bulk actions expansion - extend multi-select beyond shell / sleep / kill: set tag, set alias, mark dead, sleep with jitter
 - [x] Persistent task history - all commands and output stored in SQLite, survive restart/reconnect; History tab per agent with search, comment, delete
 - [x] Task status - each task has a status (queued / sent / processing / completed / error) with timestamp and duration, visible in the agent console and as a per-agent list; operators can see whether a command is waiting on the next beacon or already done
-- [x] Tasks widget - View → Ops → Tasks: live table of every task across all agents (status, agent, alias, operator, command, duration); filterable, double-click opens the agent console
-- [x] Ops hub - View → Ops is a single tab with an internal navbar (Screenshots, Credentials, Downloads, Resources, Tasks, Networking); replaces the separate View entries
+- [x] Tasks widget - View -> Ops -> Tasks: live table of every task across all agents (status, agent, alias, operator, command, duration); filterable, double-click opens the agent console
+- [x] Ops hub - View -> Ops is a single tab with an internal navbar (Screenshots, Credentials, Downloads, Resources, Tasks, Networking); replaces the separate View entries
 - [x] Loot screenshots & downloads persistence - stored under data/loot/agents/, restored to Ops when an operator connects, survive teamserver restart
-- [x] Loot Download / Delete - Ops → Screenshots and Downloads: Download saves the file to the operator machine, Delete removes it from the teamserver; also in the row context menu
-- [ ] Operator attribution - display which operator ran each command in a shared agent console
-- [ ] Operator presence - show in real time which agents other operators are interacting with
-- [ ] Multi-teamserver - connect to multiple teamservers simultaneously from a single client
+- [x] Loot Download / Delete - Ops -> Screenshots and Downloads: Download saves the file to the operator machine, Delete removes it from the teamserver; also in the row context menu
 - [x] File transfer progress - progress bar and size estimate for uploads and downloads
 - [x] Agent aliasing - assign a short human-readable name to an agent (e.g. `dc01-system`), shown in a dedicated ALIAS column next to the ID; stored teamserver-side, shared by all operators, survives reconnects and restarts
 - [x] Alias in console tab titles - console tabs currently show `[TU-xxxx] user/host` and ignore the alias; when an alias is set, the tab should display it (e.g. `[dc01-system] user/host`)
 - [x] Notes & tags teamserver-side - notes and tags are stored in the local client SQLite today, so other operators never see them; persist them on the teamserver like aliases, shared across operators and surviving reconnects
 - [x] Remove Map View - drop the geolocation map (ip-api.com); unused in operations and leaks the operator IP to a third party
 - [x] Split console reuse - split view reuses real session consoles (history, tasks, input)
-- [ ] Agent timeline - chronological view of all tasks for a single agent; useful for post-engagement reconstruction
+
+> Operator attribution, presence, agent timeline, and multi-teamserver moved to [v0.3](#v03---the-girl-downstairs-in-development).
 
 ### Networking (agent right-click)
 
@@ -221,58 +219,55 @@ v0.2 makes the framework **operational for multiple operators**: shared teamserv
 
 ---
 
-## v0.3 - *The Girl Downstairs* - Go API + start replacing Havoc code
+## v0.3 - *The Girl Downstairs* (in development)
 
-> **In development** on [`develop/v0.3/the-girl-downstairs`](https://github.com/MugenFramework/Mugen/tree/develop/v0.3/the-girl-downstairs).
+```bash
+git checkout develop/v0.3/the-girl-downstairs
+```
 
-> **Major goal**: begin progressively replacing the Havoc-inherited source code with 100% Mugen code. Drop Python in favor of Go for all API and modules.
+**North star:** operational trust - a client that survives long sessions, teamserver auth you are willing to expose, and multi-operator visibility.
 
-### API - Python -> Go migration
+**v0.3.0 bar:** no known P0 client crashes; documented demo script with check-in; Windows lab reproducible; docs on this site; [MugenFramework/Modules](https://github.com/MugenFramework/Modules) Python keeps working while Go modules get a documented path. Everything else can land in v0.3.x.
 
-- [ ] Drop Python API - full deprecation of the `mugen` Python module and `import havoc` compatibility
-- [ ] Go module API - compiled `.so` plugins loaded dynamically by the teamserver, or native embedded modules
-- [ ] Port existing modules - rewrite current Python modules in Go (SituationalAwareness, persistence, privesc)
-- [ ] Go plugin SDK - documentation and stable interface for writing Mugen modules in Go
+**Out of scope for v0.3:** macOS agent; dropping the Python API.
 
-### Client UI refactor (exploratory)
+### Tier A (v0.3.0)
 
-- [ ] Sidebar navigation - replace the current mini-navbar with a persistent left sidebar for primary sections (sessions, callbacks, resource manager, loot, scripts, etc.); top navbar kept but stripped to Mugen menu, theme toggle, and About only - *idea to be refined*
+**Client stability** (Mugen branch `fix/client-websocket-stability`)
 
-### Client stability
+- [ ] WebSocket heartbeat (30 min ping)
+- [ ] Packager ready before first dispatch
+- [ ] Free packages after `DispatchPackage`
+- [ ] Exception boundaries on WebSocket handlers
 
-- [ ] WebSocket heartbeat - 30-minute keepalive ping to prevent idle disconnects by reverse proxies or the teamserver; the inherited Havoc client has no keepalive
-- [ ] Null-safety in packet handler - guard against a race where a packet arrives before `Packager` is initialized; currently crashes the client
-- [ ] Package memory management - packets allocated in `DecodePackage` are never freed after dispatch; fix the progressive memory leak
-- [ ] Exception wrappers in WebSocket handlers - uncaught exceptions in the message handler crash the client; wrap and log instead
+**Security**
 
-### Security hardening
+- [ ] Per-IP operator auth backoff
+- [ ] Operator passwords: KDF + `.yaotl` migration
+- [ ] HTTP listener audit (agent paths)
 
-- [ ] Per-IP brute-force protection - exponential backoff on failed auth attempts (per IP, not per username to avoid lockouts), auto-decay after inactivity, memory-only
-- [ ] Per-session unique key exchange - replace the inherited static/fingerprinted Havoc KEX with a per-agent HMAC-based derivation + HKDF key expansion; eliminates the static network signature shared across all Demon agents
+**Ship checklist**
 
-### Progressive Havoc code replacement
+- [x] Teamserver CI (`make ts-test`)
+- [ ] E2E demo script
+- [ ] Docs pass on this site
 
-- [ ] Audit of inherited code - identify and document all parts of the codebase that remain unmodified Havoc code
-- [ ] Teamserver refactoring - replace inherited handlers and data structures with a 100% Mugen architecture
-- [ ] Demon agent protocol - document and stabilize the Demon binary protocol to enable a clean reimplementation
-- [ ] Demon flat PIC agent - single position-independent blob for the full implant (no PE import table at rest)
+### Tier B (0.3.0 or 0.3.1)
 
-### New agents
+- [ ] Operator attribution, presence, agent timeline
+- [ ] Sidebar navigation
+- [ ] Demon flat PIC ([PIC.md](https://github.com/MugenFramework/Mugen/blob/develop/v0.3/the-girl-downstairs/payloads/Demon/docs/PIC.md))
+- [ ] Per-session key exchange (profile/version gate)
 
-- [ ] macOS agent - Mach-O implant in C/ObjC, launchd persistence, Keychain access, TCC bypass primitives
-- [ ] Cross-platform shellcode stager - minimal HTTP stager (~1KB) for Linux and macOS
+### Tier C (v0.3.x)
 
-### Infrastructure
-
-- [ ] Docker packaging - `docker-compose up` to start a full teamserver + redirector stack
-- [ ] One-line install script (Debian/Ubuntu/Arch/Kali)
-- [x] CI/CD pipeline (teamserver) - GitHub Actions: `make ts-test` on PR/push; full client build in CI remains open
-- [ ] Integration tests - end-to-end automated: start teamserver, connect client, generate payload, verify check-in
-
-### Extensibility
-
-- [ ] External agent SDK - documented protocol + Go library for implementing a custom agent
-- [ ] gRPC transport - alternative to WebSocket for client-server communication
+- [ ] Go module MVP (loader + SDK + one module); Python stays default
+- [ ] Cross-platform HTTP stager
+- [ ] Multi-teamserver
+- [ ] Docker lab stack + install script
+- [ ] Client CI
+- [ ] External agent SDK (MVP) + gRPC spike (Qt stays WebSocket)
+- [ ] Demon protocol document
 
 ---
 
