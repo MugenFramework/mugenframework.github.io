@@ -12,19 +12,10 @@ const maintainers = [
     login: '0xbbuddha',
     name: '0xbbuddha',
     role: 'Author & maintainer',
-    bio: 'Main account. Development of the Mugen framework - C2 infrastructure, Demon, Tengu, operator tooling.',
+    bio: 'Development of the Mugen framework: teamserver, client, Demon, Tengu, and operator tooling. Framework repos are published under the MugenFramework GitHub organization.',
     github: 'https://github.com/0xbbuddha',
     website: 'https://0xbbuddha.fr',
     twitter: 'https://x.com/0xbbuddha',
-  },
-  {
-    login: 'Koshmare-Blossom',
-    name: 'Koshmare-Blossom',
-    role: 'Malware dev',
-    bio: 'Secondary account dedicated to malware development work - implant internals, evasion research, low-level agent features.',
-    github: 'https://github.com/Koshmare-Blossom',
-    website: 'https://koshmare-blossom.github.io',
-    twitter: 'https://x.com/koshmareflower',
   },
 ]
 
@@ -173,7 +164,11 @@ export default function CommunityPage() {
             Mugen is an open-source C2 framework built for red teamers.
             It started as a fork of Havoc and has since grown into its own project,
             with the Tengu Linux agent, a Python module API, and a focus on clean operator experience.
-            The project is maintained by a single person across two accounts, and welcomes contributions from the community.
+            Source code and modules live on{' '}
+            <a href="https://github.com/MugenFramework" style={{ color: 'var(--mu-red)' }}>
+              GitHub @MugenFramework
+            </a>
+            . Contributions from the community are welcome.
           </p>
         </div>
 
