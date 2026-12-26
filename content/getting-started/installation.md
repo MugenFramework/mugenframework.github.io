@@ -68,10 +68,10 @@ Recompiles the teamserver and client. It does **not** re-download MinGW or recre
 
 `data/` holds more than operator loot:
 
-- `data/x86_64-w64-mingw32-cross`, `data/i686-w64-mingw32-cross` — payload compilers
-- `data/teamserver.db` — listeners, agents, resources, task history
-- `data/loot/` — screenshots and downloads
-- `data/resources/` — uploaded operator files
+- `data/x86_64-w64-mingw32-cross`, `data/i686-w64-mingw32-cross` - payload compilers
+- `data/teamserver.db` - listeners, agents, resources, task history
+- `data/loot/` - screenshots and downloads
+- `data/resources/` - uploaded operator files
 
 Do **not** `rm -rf data/` for a fresh ops database. That removes MinGW and the teamserver exits with `Compiler x64 path doesn't exist`. Delete only what you want to reset, for example:
 

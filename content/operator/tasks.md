@@ -3,7 +3,7 @@ title: Tasks
 description: Live task status across every agent.
 ---
 
-**View → Ops → Tasks** is a live table of every command issued on the teamserver. Use it to see what is waiting on the next beacon, what is running, and what already came back — without opening each agent console.
+**View → Ops → Tasks** is a live table of every command issued on the teamserver. Use it to see what is waiting on the next beacon, what is running, and what already came back - without opening each agent console.
 
 ## Status
 

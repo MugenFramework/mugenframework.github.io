@@ -20,7 +20,7 @@ const docItems: SearchItem[] = navigation.flatMap((section) =>
 // Blog posts (static list - update when adding posts)
 const blogItems: SearchItem[] = [
   {
-    title: 'Mugen v0.2 — My Dress-Up Darling',
+    title: 'Mugen v0.2 - My Dress-Up Darling',
     href: '/blog/mugen-v0.2-release',
     section: 'Blog',
     type: 'blog',
