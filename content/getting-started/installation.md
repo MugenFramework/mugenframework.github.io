@@ -29,11 +29,21 @@ sudo pacman -S base-devel cmake qt5-base qt5-websockets python openssl curl go
 
 ---
 
+## Branches
+
+| Branch | Use |
+|---|---|
+| [`main`](https://github.com/MugenFramework/Mugen/tree/main) | Stable releases (current: **v0.2.0**) |
+| [`develop/v0.3/the-girl-downstairs`](https://github.com/MugenFramework/Mugen/tree/develop/v0.3/the-girl-downstairs) | v0.3 feature work |
+
+Download a zip from [GitHub Releases](https://github.com/MugenFramework/Mugen/releases) or clone and checkout the branch you need.
+
 ## Build
 
 ```bash
 git clone https://github.com/MugenFramework/Mugen
 cd Mugen
+git checkout main   # or develop/v0.3/the-girl-downstairs for bleeding edge
 make
 ```
 

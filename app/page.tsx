@@ -50,6 +50,23 @@ export default function Home() {
           }}>
             Open-source C2 framework. Fork of Havoc (GPL-3.0), extended with the Tengu Linux agent, a Python module API, and additional post-exploitation tooling.
           </p>
+          <p style={{
+            margin: '1rem auto 0',
+            fontFamily: "'Space Mono', monospace",
+            fontSize: '0.62rem',
+            color: 'var(--mu-text)',
+            maxWidth: '520px',
+            lineHeight: 1.6,
+          }}>
+            Latest:{' '}
+            <a href="https://github.com/MugenFramework/Mugen/releases/tag/My-Dress-Up-Darling-v0.2.0" target="_blank" rel="noopener" style={{ color: 'var(--mu-red)' }}>
+              v0.2.0 My Dress-Up Darling
+            </a>
+            {' · '}
+            <Link href="/blog/mugen-v0.2-release" style={{ color: 'var(--mu-red)' }}>release notes</Link>
+            {' · '}
+            v0.3 in dev: <em>The Girl Downstairs</em>
+          </p>
           <div style={{ display: 'flex', gap: '0.65rem', marginTop: '1.75rem' }}>
             <Link href="/docs/agents" style={{
               padding: '0.45rem 1rem',

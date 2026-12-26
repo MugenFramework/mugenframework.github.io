@@ -84,43 +84,46 @@ This is a living document. Nothing here is a commitment.
 
 ---
 
-## v0.2 - *My Dress-Up Darling* - general improvements + operational capabilities
+## v0.2 - *My Dress-Up Darling* ✓
 
-> v0.1 and v0.2 are general improvement releases. Goal: make the framework solid and operational before tackling the big items.
+> Released **December 2026**. [GitHub release v0.2.0](https://github.com/MugenFramework/Mugen/releases/tag/My-Dress-Up-Darling-v0.2.0) · [announcement](/blog/mugen-v0.2-release)
+
+v0.2 makes the framework **operational for multiple operators**: shared teamserver state, Ops hub, resources by name, tunnels that survive restarts, and substantial evasion / implant work on Demon and Tengu.
 
 ### Network evasion
 
 - [x] Malleable C2 profile for Tengu - configurable HTTP headers, URIs, user-agent per profile (like Demon)
-- [ ] JA3/JA3S fingerprint randomization - rotate TLS client hello parameters to avoid static signatures
-- [ ] Domain fronting - `Host:` header override per profile, for Demon and Tengu
+- [x] JA3/JA3S fingerprint randomization - Tengu HTTPS cipher suite / curve rotation (`tls_profile.c`)
+- [x] Domain fronting - `HostHeader` in profile, listener UI, and Beacon Builder for Demon and Tengu
 
 ### Tengu
 
-- [ ] ELF BOF toolkit - Linux equivalents of SituationalAwareness BOFs (advanced /proc enumeration, capability dump, who)
-- [ ] Advanced persistence - `LD_PRELOAD`, `/etc/profile.d` (cron/systemd/bash already done in v0.1)
-- [ ] Lateral movement - SSH key harvesting + spray, pivot over existing SSH session
-- [ ] Container awareness - cgroup namespace detection, Docker socket exposure, escape primitives
+- [x] TenguSA (MugenFramework/Modules) - ELF BOFs + Python commands (`ssh-list`, `cron-list`, `ssh-spray`, persist helpers, `escape-vectors`, …)
+- [x] Interactive PTY - `pty start` / `pty send` / `pty stop`; `shell` on a real PTY
+- [x] Fork-and-run jobs - `portscan` and BOF/`inline-execute` without freezing the beacon loop
+- [x] Linux HTTP(S) stager - small ELF GETs full implant via `memfd_create`
+- [x] SSH jump - `jump ssh` drops a resource (default `tengu.elf`) over an existing SSH session
 
 ### Demon
 
-- [ ] Crystal Palace loader integration - modular evasion layer via [Crystal-Havoc](https://github.com/calv004/Crystal-Havoc) (Calvin Roth, MIT), decoupled from the Demon implant core; operators plug it in if they need it
-- [ ] Custom reflective loader - replace the Havoc-inherited reflective loader with a clean Mugen implementation
-- [ ] PIC shellcode conversion - full position-independent shellcode format, no import table; makes Demon compatible with any external loader, packer, or crypter
-- [ ] ChaCha20 application-layer encryption - encrypt Demon frames before sending on all transports, matching Tengu
-- [ ] In-memory .NET assembly execution - `execute-assembly` style, fork-and-run in a sacrificial process, output via named pipe
-- [ ] Token vault - named in-memory token store, switch without returning to the source process, auto-impersonate at spawn, `make_token` without LSASS
+- [x] Crystal Palace loader integration - [CrystalPalaceKit](https://github.com/MugenFramework/Mugen/tree/main/payloads/CrystalPalaceKit) + compat hooks
+- [x] Custom reflective loader - ReflectiveLoaderKit + Artifact stubs (`MugenLoader` / layout validation)
+- [x] PIC shellcode - `stub || core` shellcode pipeline; flat full-agent PIC tracked for v0.3
+- [x] ChaCha20 application-layer encryption - Demon session crypto matching Tengu
+- [x] In-memory .NET - `execute-assembly` / `dotnet inline-execute`; `--fork` via DotnetHost
+- [x] Token vault polish - `token label`, integrity in `token list`, spawn via vaulted token
 
 ### Arsenal Kit
 
-- [ ] Artifact Kit - customizable shellcode runner/loader templates (EXE, DLL, shellcode format) selectable at build time
-- [ ] Sleep Mask Kit - pluggable sleep obfuscation interface for Demon; swap the inherited Havoc implementation with a custom one per operator
+- [x] Artifact Kit - selectable shellcode runner templates at build time
+- [x] Sleep Mask Kit - pluggable Demon sleep obfuscation (Cronos / Ekko alias, documented techniques)
 
 ### Python API / Modules
 
-- [ ] Linux module collection - SituationalAwareness, persistence, privesc helpers in Python via Tengu BOF API
-- [ ] `mugen.AgentInfo(agent_id)` - expose full session metadata to scripts
-- [ ] `mugen.OnTaskComplete(agent_id, callback)` - callback triggered when a task completes
-- [ ] `mugen.AddContextMenu(label, handler)` - add right-click entries from a script
+- [x] TenguSA in MugenFramework/Modules - Linux situational awareness BOFs (not a second in-tree Python collection)
+- [x] `mugen.AgentInfo(agent_id)` - expose full session metadata to scripts
+- [x] `mugen.OnTaskComplete(agent_id, callback)` - callback triggered when a task completes
+- [x] `mugen.AddContextMenu(label, handler)` - add right-click entries from a script
 
 ### Resource Manager
 
@@ -141,7 +144,7 @@ This is a living document. Nothing here is a commitment.
 - [x] Payload builder UX - live config preview, one-liner copy-paste generator
 - [x] Certificate pin viewer - display teamserver TLS fingerprint in the connection dialog
 - [x] Multi-select sessions + bulk actions - select multiple agents and send a command to all (shell, sleep, kill)
-- [ ] Bulk actions expansion - extend multi-select beyond shell / sleep / kill: set tag, set alias, mark dead, sleep with jitter
+- [x] Bulk actions expansion - extend multi-select beyond shell / sleep / kill: set tag, set alias, mark dead, sleep with jitter
 - [x] Persistent task history - all commands and output stored in SQLite, survive restart/reconnect; History tab per agent with search, comment, delete
 - [x] Task status - each task has a status (queued / sent / processing / completed / error) with timestamp and duration, visible in the agent console and as a per-agent list; operators can see whether a command is waiting on the next beacon or already done
 - [x] Tasks widget - View → Ops → Tasks: live table of every task across all agents (status, agent, alias, operator, command, duration); filterable, double-click opens the agent console
@@ -151,12 +154,12 @@ This is a living document. Nothing here is a commitment.
 - [ ] Operator attribution - display which operator ran each command in a shared agent console
 - [ ] Operator presence - show in real time which agents other operators are interacting with
 - [ ] Multi-teamserver - connect to multiple teamservers simultaneously from a single client
-- [ ] File transfer progress - progress bar and size estimate for uploads and downloads
+- [x] File transfer progress - progress bar and size estimate for uploads and downloads
 - [x] Agent aliasing - assign a short human-readable name to an agent (e.g. `dc01-system`), shown in a dedicated ALIAS column next to the ID; stored teamserver-side, shared by all operators, survives reconnects and restarts
 - [x] Alias in console tab titles - console tabs currently show `[TU-xxxx] user/host` and ignore the alias; when an alias is set, the tab should display it (e.g. `[dc01-system] user/host`)
 - [x] Notes & tags teamserver-side - notes and tags are stored in the local client SQLite today, so other operators never see them; persist them on the teamserver like aliases, shared across operators and surviving reconnects
 - [x] Remove Map View - drop the geolocation map (ip-api.com); unused in operations and leaks the operator IP to a third party
-- [ ] Split console reuse - split view currently creates new DemonInteracted widgets and only mirrors output; reuse the existing session consoles so local command history, focus, and task state stay in sync
+- [x] Split console reuse - split view reuses real session consoles (history, tasks, input)
 - [ ] Agent timeline - chronological view of all tasks for a single agent; useful for post-engagement reconstruction
 
 ### Networking (agent right-click)
@@ -168,7 +171,9 @@ This is a living document. Nothing here is a commitment.
 
 ---
 
-## v0.3 - Go API + start replacing Havoc code
+## v0.3 - *The Girl Downstairs* — Go API + start replacing Havoc code
+
+> **In development** on [`develop/v0.3/the-girl-downstairs`](https://github.com/MugenFramework/Mugen/tree/develop/v0.3/the-girl-downstairs).
 
 > **Major goal**: begin progressively replacing the Havoc-inherited source code with 100% Mugen code. Drop Python in favor of Go for all API and modules.
 
@@ -200,6 +205,7 @@ This is a living document. Nothing here is a commitment.
 - [ ] Audit of inherited code - identify and document all parts of the codebase that remain unmodified Havoc code
 - [ ] Teamserver refactoring - replace inherited handlers and data structures with a 100% Mugen architecture
 - [ ] Demon agent protocol - document and stabilize the Demon binary protocol to enable a clean reimplementation
+- [ ] Demon flat PIC agent - single position-independent blob for the full implant (no PE import table at rest)
 
 ### New agents
 
@@ -210,7 +216,7 @@ This is a living document. Nothing here is a commitment.
 
 - [ ] Docker packaging - `docker-compose up` to start a full teamserver + redirector stack
 - [ ] One-line install script (Debian/Ubuntu/Arch/Kali)
-- [ ] CI/CD pipeline - GitHub Actions: build client, build teamserver, Go tests on every PR
+- [x] CI/CD pipeline (teamserver) - GitHub Actions: `make ts-test` on PR/push; full client build in CI remains open
 - [ ] Integration tests - end-to-end automated: start teamserver, connect client, generate payload, verify check-in
 
 ### Extensibility
@@ -233,5 +239,5 @@ This is a living document. Nothing here is a commitment.
 | Version | Name | Status |
 |---|---|---|
 | v0.1 | *The Fragrant Flower Blooms With Dignity* | Released |
-| v0.2 | *My Dress-Up Darling* | In progress |
-| v0.3 | TBD | Planned |
+| v0.2 | *My Dress-Up Darling* | Released |
+| v0.3 | *The Girl Downstairs* | In development |
