@@ -13,6 +13,12 @@ export async function generateStaticParams() {
 }
 
 const BLOG_BANNERS: Record<string, BlogHeroConfig> = {
+  'mugen-v0.1-release': {
+    src: '/blog/mugen-v0-1-neon-banner.png',
+    alt: 'Mugen v0.1 release art, cyberpunk neon romance theme',
+    badge: 'v0.1 release',
+    caption: 'First public Mugen release - Tengu, multi-transport C2, operator UI.',
+  },
   'mugen-v0.2-release': {
     src: '/blog/mugen-v0-2-cerisiers-banner.png',
     alt: 'Mugen C2 client under neon cherry blossoms',
