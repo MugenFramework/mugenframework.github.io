@@ -67,6 +67,7 @@ export const navigation: NavItem[] = [
   {
     title: 'Roadmap',
     items: [
+      { title: 'v0.3 technical article', href: '/docs/v0.3/technical-article' },
       { title: 'Roadmap', href: '/docs/roadmap' },
     ],
   },
