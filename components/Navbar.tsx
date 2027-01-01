@@ -17,7 +17,6 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
 
   return (
     <header
-      className="dark-zone"
       style={{
         position: 'fixed',
         top: 0,
@@ -70,7 +69,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
             flexShrink: 0,
           }}
         >
-          <img src="/logomugen-hero.png" alt="Mugen" style={{ height: '30px', width: 'auto', }} />
+          <img src="/logomugen-hero.png" alt="Mugen" style={{ height: '30px', width: 'auto', filter: 'brightness(0)' }} />
           <span style={{
             fontFamily: 'var(--font-mono), monospace',
             fontSize: '1rem',

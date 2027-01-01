@@ -38,7 +38,7 @@ export function Sidebar({ open, onClose }: { open?: boolean; onClose?: () => voi
   return (
     <>
       {open && <div onClick={onClose} className="fixed inset-0 z-[39] bg-black/60 lg:hidden" />}
-      <aside className={`dark-zone side ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`side ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         {navigation.map((group) => (
           <div key={group.title} className="side__group">
             <p className="side__title">{group.title}</p>

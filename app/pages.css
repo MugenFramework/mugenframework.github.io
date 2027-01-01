@@ -1,7 +1,7 @@
 /* Page head */
 .head { position: relative; overflow: hidden; background: var(--mu-bg); padding: 4.5rem 1.5rem 5.5rem; }
 .head::after { content: ''; position: absolute; left: -5%; right: -5%; bottom: 1.75rem; height: 2px; background: var(--mu-red); transform: rotate(-1.2deg); }
-.head__mark { position: absolute; right: -0.5rem; bottom: -0.3em; font: 900 clamp(4rem, 10vw, 8.5rem)/1 var(--font-display), sans-serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px #3d262c; white-space: nowrap; pointer-events: none; }
+.head__mark { position: absolute; right: -0.5rem; bottom: -0.3em; font: 900 clamp(4rem, 10vw, 8.5rem)/1 var(--font-display), sans-serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px #ecd3d7; white-space: nowrap; pointer-events: none; }
 .head__in { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; }
 .head__title { margin: 0; font: 900 clamp(2.4rem, 5vw, 4rem)/1.1 var(--font-display), sans-serif; letter-spacing: -0.03em; }
 .head__in p { max-width: 40rem; margin: 0.75rem 0 0; color: var(--mu-muted); }

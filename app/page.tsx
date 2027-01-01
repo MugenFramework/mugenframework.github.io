@@ -25,13 +25,19 @@ export default function Home() {
       <Navbar />
       <main style={{ paddingTop: 'var(--navbar-height)' }}>
 
-        <div className="dark-zone home-dark">
+        <div className="home-dark">
           <section className="top">
+            <div className="petals" aria-hidden="true">
+              {Array.from({ length: 18 }, (_, i) => (
+                // spread without Math.random, so server and client render the same
+                <i key={i} style={{ left: `${(i * 37 + 5) % 100}%`, width: 8 + (i % 4) * 3, animationDuration: `${11 + (i % 5) * 2.5}s`, animationDelay: `${-((i * 53) % 190) / 10}s`, opacity: 0.16 + (i % 3) * 0.09 }} />
+              ))}
+            </div>
             <div className="top__mark" aria-hidden="true">
               <span>MUGEN</span>
               <img src="/logomugen-hero.png" alt="" />
             </div>
-            <h1 className="h-display">Open-source command and control.</h1>
+            <h1 className="h-display">Command without limits.</h1>
             <p className="top__lede">
               Mugen is a fork of Havoc (GPL-3.0), extended with the Tengu Linux agent, a Python module API, and additional post-exploitation tooling.
             </p>
@@ -48,6 +54,10 @@ export default function Home() {
           </section>
         </div>
 
+        <figure className="shot">
+          <img src="/screenshots/SMB-Pivot.png" width={1918} height={1038} alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console" />
+        </figure>
+
         <section className="home-wrap">
           <Rows rows={features} />
         </section>
@@ -59,7 +69,7 @@ export default function Home() {
           <Rows small rows={posts.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, tag: p.date }))} />
         </section>
 
-        <div className="dark-zone home-dark">
+        <div className="home-dark">
           <section className="home-wrap install">
             <div>
               <h2 className="h-page">Build it from source.</h2>

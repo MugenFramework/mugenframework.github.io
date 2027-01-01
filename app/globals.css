@@ -6,12 +6,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Washi paper, sumi ink, vermilion seal */
+/* White paper, sumi ink, vermilion seal */
 :root {
-  --mu-bg:       #f3eee5;
-  --mu-surface:  #ede7dc;
-  --mu-surface2: #e6ded1;
-  --mu-border:   #d3c9b9;
+  --mu-bg:       #ffffff;
+  --mu-surface:  #f8f6f4;
+  --mu-surface2: #f2efec;
+  --mu-border:   #e6e1dc;
   --mu-text:     #17120f;
   --mu-muted:    #625850;
   --mu-red:      #c11f35;

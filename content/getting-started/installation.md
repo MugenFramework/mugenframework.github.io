@@ -17,7 +17,7 @@ description: How to build and install Mugen on your system.
 ### Debian / Ubuntu / Kali
 
 ```bash
-sudo apt install -y build-essential cmake qt5-default qtbase5-dev \
+sudo apt install -y build-essential cmake qtbase5-dev \
   libqt5websockets5-dev python3-dev libssl-dev libcurl4-openssl-dev
 ```
 

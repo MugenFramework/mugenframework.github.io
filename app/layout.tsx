@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Zen_Kaku_Gothic_New, JetBrains_Mono, Space_Mono } from 'next/font/google'
+import { Manrope, JetBrains_Mono, Space_Mono } from 'next/font/google'
 import './globals.css'
 
-const sans = Zen_Kaku_Gothic_New({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-sans' })
-const display = Zen_Kaku_Gothic_New({ subsets: ['latin'], weight: '900', variable: '--font-display' })
+const sans = Manrope({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-sans' })
+const display = Manrope({ subsets: ['latin'], weight: '700', variable: '--font-display' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 const button = Space_Mono({ subsets: ['latin'], weight: '700', variable: '--font-button' })
@@ -29,19 +29,19 @@ export const metadata: Metadata = {
     description: 'Open-source C2 framework. Fork of Havoc (GPL-3.0), extended with the Tengu Linux agent, a Python module API, and additional post-exploitation tooling.',
     images: [
       {
-        url: '/logomugen-hero.png',
-        width: 512,
-        height: 512,
+        url: '/og.png',
+        width: 1200,
+        height: 630,
         alt: 'Mugen C2 Framework',
       },
     ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: '無限 Mugen - C2 Framework',
     description: 'Open-source C2 framework. Fork of Havoc (GPL-3.0), extended with the Tengu Linux agent, a Python module API, and additional post-exploitation tooling.',
     creator: '@0xbbuddha',
-    images: ['/logomugen-hero.png'],
+    images: ['/og.png'],
   },
   robots: {
     index: true,

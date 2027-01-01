@@ -7,7 +7,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="dark-zone foot">
+    <footer className="foot">
       <nav aria-label="Footer">
         {links.map(([label, href]) => (
           <Link key={href} href={href}>{label}</Link>
