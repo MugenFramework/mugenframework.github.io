@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
-import { Space_Mono, Inter } from 'next/font/google'
+import { Zen_Kaku_Gothic_New, JetBrains_Mono, Space_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-mono',
-})
+const sans = Zen_Kaku_Gothic_New({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-sans' })
+const display = Zen_Kaku_Gothic_New({ subsets: ['latin'], weight: '900', variable: '--font-display' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
+
+const button = Space_Mono({ subsets: ['latin'], weight: '700', variable: '--font-button' })
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mugenframework.github.io'
 
@@ -58,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`${inter.variable} ${spaceMono.variable}`}>{children}</body>
+      <body className={`${sans.variable} ${display.variable} ${mono.variable} ${button.variable}`}>{children}</body>
     </html>
   )
 }

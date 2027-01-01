@@ -3,7 +3,6 @@ title: Demon
 description: Overview of the Demon Windows agent.
 ---
 
-![Demon](/demon.svg)
 
 > Demon is the default Windows agent for the Mugen C2 framework.
 

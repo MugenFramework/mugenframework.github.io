@@ -22,7 +22,6 @@ export function BlogPostHero({
     <header className="blog-post-hero">
       <div className="blog-post-hero__frame">
         <img src={config.src} alt={config.alt} className="blog-post-hero__img" />
-        <div className="blog-post-hero__glow" aria-hidden />
         <div className="blog-post-hero__shade" aria-hidden />
         <div className="blog-post-hero__overlay">
           {config.badge && <span className="blog-post-hero__badge">{config.badge}</span>}

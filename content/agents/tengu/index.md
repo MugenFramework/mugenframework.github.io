@@ -3,7 +3,6 @@ title: Tengu
 description: Overview of the Tengu Linux agent.
 ---
 
-![Tengu](/tengu.svg)
 
 > Tengu is the Linux agent for the Mugen C2 framework.
 

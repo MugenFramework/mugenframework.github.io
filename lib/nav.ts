@@ -11,7 +11,7 @@ export const navigation: NavItem[] = [
     title: 'Agents',
     items: [
       {
-        title: '-> Choose your agent',
+        title: 'Choose your agent',
         href: '/docs/agents',
         children: [
           { title: 'Demon', href: '/docs/agents/demon' },
@@ -67,7 +67,6 @@ export const navigation: NavItem[] = [
   {
     title: 'Roadmap',
     items: [
-      { title: 'v0.3 technical article', href: '/docs/v0.3/technical-article' },
       { title: 'Roadmap', href: '/docs/roadmap' },
     ],
   },

@@ -1,26 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" fill="none">
-  <!-- Face ovale -->
-  <path d="M 18 33 C 16 16 28 8 50 8 C 72 8 84 16 82 33 L 82 62 C 82 76 68 82 50 82 C 32 82 18 76 18 62 Z"
-        fill="rgba(255,34,68,0.07)" stroke="#ff2244" stroke-width="2.5"/>
-
-  <!-- Rides front (horizontal) -->
-  <line x1="36" y1="20" x2="64" y2="20" stroke="#ff2244" stroke-width="1" opacity="0.3"/>
-  <line x1="39" y1="25" x2="61" y2="25" stroke="#ff2244" stroke-width="0.8" opacity="0.2"/>
-
-  <!-- Sourcils en arche -->
-  <path d="M 19 37 Q 29 31 39 35" stroke="#ff2244" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 61 35 Q 71 31 81 37" stroke="#ff2244" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Yeux en amande -->
-  <path d="M 19 46 Q 29 40 39 46 Q 29 52 19 46 Z" fill="rgba(255,34,68,0.12)" stroke="#ff2244" stroke-width="1.8"/>
-  <ellipse cx="29" cy="46" rx="4.5" ry="3" fill="#ff2244"/>
-  <path d="M 61 46 Q 71 40 81 46 Q 71 52 61 46 Z" fill="rgba(255,34,68,0.12)" stroke="#ff2244" stroke-width="1.8"/>
-  <ellipse cx="71" cy="46" rx="4.5" ry="3" fill="#ff2244"/>
-
-  <!-- Nez (tengu no hana) - rouge plein, raccourci -->
-  <path d="M 43 54 L 45 100 L 50 106 L 55 100 L 57 54 Q 50 60 43 54 Z"
-        fill="#ff2244" stroke="#ff2244" stroke-width="1.5" stroke-linejoin="round"/>
-
-  <!-- Bouche stern -->
-  <path d="M 36 70 Q 50 75 64 70" stroke="#ff2244" stroke-width="1.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Tengu mask">
+<defs>
+<radialGradient id="skin" cx="0.5" cy="0.36" r="0.7"><stop offset="0" stop-color="#ee3b45"/><stop offset="0.6" stop-color="#c2152b"/><stop offset="1" stop-color="#6d0615"/></radialGradient>
+<linearGradient id="horn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a6a3c"/><stop offset="0.35" stop-color="#e9ddc0"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+<radialGradient id="gold" cx="0.45" cy="0.4" r="0.65"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#c08a1e"/></radialGradient>
+</defs>
+<g><path d="M58 74C34 74 22 92 24 116C30 104 36 102 40 104C30 118 28 138 34 156C38 142 44 138 48 138C42 152 44 168 52 180C54 150 56 110 78 78Z" fill="#efe8dc" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(240 0) scale(-1 1)"><path d="M58 74C34 74 22 92 24 116C30 104 36 102 40 104C30 118 28 138 34 156C38 142 44 138 48 138C42 152 44 168 52 180C54 150 56 110 78 78Z" fill="#efe8dc" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/></g><path d="M120 46C164 46 192 74 192 122C192 168 184 196 166 226C152 250 136 262 120 262C104 262 88 250 74 226C56 196 48 168 48 122C48 74 76 46 120 46Z" fill="url(#skin)" stroke="#14090b" stroke-width="4"/><path d="M96 22L120 12L144 22L150 56C130 48 110 48 90 56Z" fill="#1c1418" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/><path d="M96 22L108 50M120 12V48M144 22L132 50" stroke="#4a3d44" stroke-width="2" fill="none"/><g><path d="M92 50C72 62 56 84 50 112" fill="none" stroke="#d9a63a" stroke-width="3"/><circle cx="56" cy="94" r="8" fill="url(#gold)" stroke="#14090b" stroke-width="2.5"/></g><g transform="translate(240 0) scale(-1 1)"><path d="M92 50C72 62 56 84 50 112" fill="none" stroke="#d9a63a" stroke-width="3"/><circle cx="56" cy="94" r="8" fill="url(#gold)" stroke="#14090b" stroke-width="2.5"/></g><g><path d="M64 88C80 76 98 78 112 90" fill="none" stroke="#7d0a1a" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(240 0) scale(-1 1)"><path d="M64 88C80 76 98 78 112 90" fill="none" stroke="#7d0a1a" stroke-width="4" stroke-linecap="round"/></g><g><path d="M116 122C108 100 88 96 72 100C60 102 46 94 40 80C38 100 46 110 56 114C48 116 40 114 34 108C40 126 56 130 70 124C84 118 104 122 116 134Z" fill="#fbf6ea" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/><path d="M66 138C78 126 100 128 108 144C94 154 76 152 66 138Z" fill="url(#gold)" stroke="#14090b" stroke-width="4" stroke-linejoin="round"/><circle cx="90" cy="141" r="6.5" fill="#14090b"/><circle cx="92.5" cy="138.5" r="2" fill="#fff"/><path d="M60 152C72 166 90 168 104 160" fill="none" stroke="#7d0a1a" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(240 0) scale(-1 1)"><path d="M116 122C108 100 88 96 72 100C60 102 46 94 40 80C38 100 46 110 56 114C48 116 40 114 34 108C40 126 56 130 70 124C84 118 104 122 116 134Z" fill="#fbf6ea" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/><path d="M66 138C78 126 100 128 108 144C94 154 76 152 66 138Z" fill="url(#gold)" stroke="#14090b" stroke-width="4" stroke-linejoin="round"/><circle cx="90" cy="141" r="6.5" fill="#14090b"/><circle cx="92.5" cy="138.5" r="2" fill="#fff"/><path d="M60 152C72 166 90 168 104 160" fill="none" stroke="#7d0a1a" stroke-width="3" stroke-linecap="round"/></g><path d="M82 214C96 206 110 210 120 212C130 210 144 206 158 214C150 232 136 238 120 238C104 238 90 232 82 214Z" fill="#2a0308" stroke="#14090b" stroke-width="3.5"/><path d="M92 215H148" stroke="#f6efdd" stroke-width="6" stroke-dasharray="9 2.5"/><g><path d="M118 196C104 190 86 194 74 206C66 214 54 214 46 206C50 226 68 232 80 224C72 240 60 244 50 242C66 258 90 250 100 232C106 220 114 212 120 208Z" fill="#fbf6ea" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(240 0) scale(-1 1)"><path d="M118 196C104 190 86 194 74 206C66 214 54 214 46 206C50 226 68 232 80 224C72 240 60 244 50 242C66 258 90 250 100 232C106 220 114 212 120 208Z" fill="#fbf6ea" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/></g><path d="M104 240C108 262 114 272 120 278C126 272 132 262 136 240C126 246 114 246 104 240Z" fill="#fbf6ea" stroke="#14090b" stroke-width="3" stroke-linejoin="round"/><path d="M104 128C108 160 126 190 178 232C192 244 210 238 214 224C218 210 210 200 196 196C160 184 142 160 136 128Z" fill="url(#skin)" stroke="#14090b" stroke-width="4" stroke-linejoin="round"/><path d="M118 138C124 164 150 192 196 212" fill="none" stroke="#ff8a8f" stroke-width="5" stroke-linecap="round" opacity="0.75"/><ellipse cx="197" cy="216" rx="9" ry="7" fill="#ff8a8f" opacity="0.55"/>
 </svg>

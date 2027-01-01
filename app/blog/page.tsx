@@ -1,47 +1,29 @@
+import type { Metadata } from 'next'
 import { Navbar } from '@/components/Navbar'
-import { BlogList } from '@/components/BlogList'
+import { PageHead } from '@/components/PageHead'
+import { Footer } from '@/components/Footer'
+import { Rows } from '@/components/Rows'
 import { getAllBlogSlugs, getBlogPost } from '@/lib/blog'
 
+export const metadata: Metadata = { title: 'Blog' }
+
 export default function BlogPage() {
-  const slugs = getAllBlogSlugs()
-  const posts = slugs
-    .map((slug) => getBlogPost(slug))
-    .filter(Boolean)
-    .map((p) => ({
-      slug: p!.slug,
-      title: p!.title,
-      description: p!.description,
-      date: p!.date,
-    }))
-    .sort((a, b) => {
-      if (!a.date) return 1
-      if (!b.date) return -1
-      return b.date.localeCompare(a.date)
-    })
+  const posts = getAllBlogSlugs()
+    .map((slug) => getBlogPost(slug)!)
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
   return (
     <>
       <Navbar />
-      <main style={{
-        maxWidth: '720px',
-        margin: '0 auto',
-        padding: 'calc(var(--navbar-height) + 3rem) 2rem 4rem',
-      }}>
-        <h1 style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: '1.1rem',
-          fontWeight: 700,
-          color: 'var(--mu-text)',
-          marginBottom: '0.25rem',
-          marginTop: 0,
-        }}>
-          Blog
-        </h1>
-        <p style={{ color: 'var(--mu-muted)', fontSize: '0.78rem', marginBottom: '2.5rem', marginTop: 0 }}>
-          Technical writeups and release notes.
-        </p>
-        <BlogList posts={posts} />
+      <main style={{ paddingTop: 'var(--navbar-height)' }}>
+        <PageHead title="Blog" mark="BLOG">
+          <p>Technical writeups and release notes.</p>
+        </PageHead>
+        <div className="page">
+          <Rows small rows={posts.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, tag: p.date, desc: p.description }))} />
+        </div>
       </main>
+      <Footer />
     </>
   )
 }

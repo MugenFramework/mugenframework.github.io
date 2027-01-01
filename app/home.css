@@ -1,0 +1,27 @@
+.home-dark { background: var(--mu-bg); }
+.home-wrap { max-width: 1240px; margin: 0 auto; padding: 6rem 1.5rem; }
+
+/* Top: centred wordmark crossed by the katana */
+.top { min-height: calc(100svh - var(--navbar-height)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.5rem; overflow: hidden; }
+.top__mark { position: relative; display: grid; place-items: center; margin-bottom: 1.5rem; }
+.top__mark > * { grid-area: 1 / 1; }
+.top__mark span { font: 900 clamp(4.5rem, 18vw, 15rem)/0.9 var(--font-display), sans-serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px #6b3b44; }
+.top__mark img { position: relative; z-index: 1; height: clamp(11rem, 36vh, 22rem); width: auto; filter: drop-shadow(0 0 32px rgba(255, 61, 90, 0.55)); animation: top-in 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.top__mark::after { content: ''; position: absolute; left: -10vw; right: -10vw; top: 52%; height: 2px; background: var(--mu-red); transform: rotate(-7deg); animation: top-slash 0.7s 0.4s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes top-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes top-slash { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.top__lede { max-width: 38rem; margin: 1.25rem 0 2rem; color: var(--mu-muted); font-size: 1.1rem; }
+.top__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.top__release { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; margin-top: 2.5rem; font: 0.75rem var(--font-mono), monospace; }
+.top__release a { color: var(--mu-muted); }
+.top__release a:hover { color: var(--mu-text); }
+
+.install { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
+.install > * { min-width: 0; }
+.install p { color: var(--mu-muted); margin: 0 0 1.75rem; }
+
+@media (max-width: 800px) {
+  .install { grid-template-columns: 1fr; gap: 2rem; }
+  .home-wrap { padding-block: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .top__mark img, .top__mark::after { animation: none; } }

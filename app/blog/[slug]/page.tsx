@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { getBlogPost, getAllBlogSlugs } from '@/lib/blog'
 import { MdxContent } from '@/components/MdxContent'
 import { Navbar } from '@/components/Navbar'
+import { PageHead } from '@/components/PageHead'
+import { Footer } from '@/components/Footer'
 import { BlogPostHero, type BlogHeroConfig } from '@/components/BlogPostHero'
 
 interface Props {
@@ -13,17 +15,21 @@ export async function generateStaticParams() {
 }
 
 const BLOG_BANNERS: Record<string, BlogHeroConfig> = {
+  'linux-elf-bof': {
+    src: '/blog/tengu-elf-bof-dots.png',
+    alt: 'A Tengu mask before a red moon, drawn in halftone dots',
+    badge: 'Tengu',
+  },
   'mugen-v0.1-release': {
-    src: '/blog/mugen-v0-1-neon-banner.png',
-    alt: 'Mugen v0.1 release art, cyberpunk neon romance theme',
+    src: '/blog/mugen-v0-1-dots.png',
+    alt: 'A girl and a boy under cherry blossoms, drawn in halftone dots',
     badge: 'v0.1 release',
     caption: 'First public Mugen release - Tengu, multi-transport C2, operator UI.',
   },
   'mugen-v0.2-release': {
-    src: '/blog/mugen-v0-2-cerisiers-banner.png',
-    alt: 'Mugen C2 client under neon cherry blossoms',
+    src: '/blog/mugen-v0-2-dots.png',
+    alt: 'A girl resting her chin on her hand in front of her screen, drawn in halftone dots',
     badge: 'v0.2.0 release',
-    caption: 'Mugen client - session graph and callbacks, sakura theme.',
   },
 }
 
@@ -70,58 +76,17 @@ export default async function BlogPostPage({ params }: Props) {
           date={post.date}
           author={post.author}
         />
-      ) : null}
-      <main
-        style={{
-          maxWidth: '720px',
-          margin: '0 auto',
-          padding: banner
-            ? '1.75rem 2rem 5rem'
-            : 'calc(var(--navbar-height) + 3rem) 2rem 5rem',
-        }}
-      >
-        {!banner && (
-          <>
-            <h1
-              style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: '1.4rem',
-                fontWeight: 700,
-                letterSpacing: '-0.02em',
-                color: 'var(--mu-text)',
-                margin: 0,
-                marginBottom: '0.5rem',
-                lineHeight: 1.2,
-              }}
-            >
-              {post.title}
-            </h1>
-            {post.date && (
-              <p
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: '0.6rem',
-                  color: 'var(--mu-muted)',
-                  marginTop: '0.4rem',
-                  marginBottom: '2rem',
-                }}
-              >
-                {post.date}
-                {post.author ? ` - ${post.author}` : ''}
-              </p>
-            )}
-          </>
-        )}
-        <hr
-          style={{
-            border: 'none',
-            borderTop: '1px solid var(--mu-border)',
-            marginBottom: '2rem',
-            marginTop: banner ? 0 : undefined,
-          }}
-        />
+      ) : (
+        <div style={{ paddingTop: 'var(--navbar-height)' }}>
+          <PageHead title={post.title} mark="BLOG">
+            <p>{[post.date, post.author].filter(Boolean).join(' · ')}</p>
+          </PageHead>
+        </div>
+      )}
+      <main style={{ maxWidth: '52rem', margin: '0 auto', padding: '3rem 1.5rem 6rem' }}>
         <MdxContent source={post.content} />
       </main>
+      <Footer />
     </>
   )
 }

@@ -8,10 +8,15 @@ interface Crumb {
   href?: string
 }
 
+function normDocHref(h: string) {
+  return h.replace(/\/$/, '')
+}
+
 function findPageTitle(href: string): { section: string; page: string } | null {
+  const target = normDocHref(href)
   for (const section of navigation) {
     for (const item of section.items ?? []) {
-      if (item.href === href) {
+      if (item.href && normDocHref(item.href) === target) {
         return { section: section.title, page: item.title }
       }
     }
@@ -39,36 +44,14 @@ export function Breadcrumb({ slug }: { slug: string[] }) {
   }
 
   return (
-    <nav style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.35rem',
-      fontFamily: "'Space Mono', monospace",
-      fontSize: '0.6rem',
-      color: 'var(--mu-muted)',
-      marginBottom: '1.25rem',
-      flexWrap: 'wrap',
-    }}>
+    <nav className="crumbs" aria-label="Breadcrumb">
       {crumbs.map((crumb, i) => (
-        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-          {i > 0 && (
-            <span style={{ color: 'var(--mu-border)', userSelect: 'none' }}>/</span>
-          )}
+        <span key={i} className="flex gap-2">
+          {i > 0 && <i aria-hidden="true">/</i>}
           {crumb.href ? (
-            <Link
-              href={crumb.href}
-              style={{
-                color: 'var(--mu-muted)',
-                textDecoration: 'none',
-                transition: 'color 0.15s',
-              }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--mu-text)')}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--mu-muted)')}
-            >
-              {crumb.label}
-            </Link>
+            <Link href={crumb.href}>{crumb.label}</Link>
           ) : (
-            <span style={{ color: 'var(--mu-text)' }}>{crumb.label}</span>
+            <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{crumb.label}</span>
           )}
         </span>
       ))}

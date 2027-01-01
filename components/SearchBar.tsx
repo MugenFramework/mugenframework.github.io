@@ -95,18 +95,19 @@ export function SearchBar() {
           placeholder="Search..."
           style={{
             flex: 1,
+            minWidth: 0,
             background: 'transparent',
             border: 'none',
             outline: 'none',
             color: 'var(--mu-text)',
-            fontFamily: "'Space Mono', monospace",
+            fontFamily: 'var(--font-mono), monospace',
             fontSize: '0.65rem',
             lineHeight: 1,
           }}
         />
         {!query && (
           <kbd style={{
-            fontFamily: "'Space Mono', monospace",
+            fontFamily: 'var(--font-mono), monospace',
             fontSize: '0.5rem',
             color: 'var(--mu-muted)',
             background: 'var(--mu-surface)',
@@ -139,7 +140,7 @@ export function SearchBar() {
               padding: '0.75rem 1rem',
               fontSize: '0.65rem',
               color: 'var(--mu-muted)',
-              fontFamily: "'Space Mono', monospace",
+              fontFamily: 'var(--font-mono), monospace',
             }}>
               No results for "{query}"
             </div>
@@ -166,7 +167,7 @@ export function SearchBar() {
                 <span style={{
                   fontSize: '0.72rem',
                   color: 'var(--mu-text)',
-                  fontFamily: "'Space Mono', monospace",
+                  fontFamily: 'var(--font-mono), monospace',
                   fontWeight: 700,
                 }}>
                   {item.title}
@@ -174,7 +175,7 @@ export function SearchBar() {
                 <span style={{
                   fontSize: '0.58rem',
                   color: 'var(--mu-muted)',
-                  fontFamily: "'Space Mono', monospace",
+                  fontFamily: 'var(--font-mono), monospace',
                 }}>
                   {item.section}
                 </span>

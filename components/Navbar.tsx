@@ -17,6 +17,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
 
   return (
     <header
+      className="dark-zone"
       style={{
         position: 'fixed',
         top: 0,
@@ -24,7 +25,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
         right: 0,
         height: 'var(--navbar-height)',
         zIndex: 50,
-        background: 'var(--mu-surface)',
+        background: 'var(--mu-bg)',
         borderBottom: '1px solid var(--mu-border)',
         display: 'flex',
         alignItems: 'center',
@@ -34,10 +35,12 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
       <style>{`
         @media (min-width: 1024px) { .navbar-menu-btn { display: none !important; } }
         @media (max-width: 1023px) { .navbar-links { display: none !important; } }
+        @media (max-width: 640px) { .navbar-left { flex: none !important; margin-right: 0.75rem; } }
+        @media (max-width: 640px) { .navbar-right { flex: none !important; margin-left: 0.5rem; } }
       `}</style>
 
       {/* LEFT - logo + burger */}
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+      <div className="navbar-left" style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
         {onMenuToggle && (
           <button
             onClick={onMenuToggle}
@@ -67,13 +70,14 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
             flexShrink: 0,
           }}
         >
-          <img src="/logomugen-hero.png" alt="Mugen" style={{ height: '20px', width: 'auto' }} />
+          <img src="/logomugen-hero.png" alt="Mugen" style={{ height: '30px', width: 'auto', }} />
           <span style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: '0.78rem',
-            fontWeight: 700,
+            fontFamily: 'var(--font-mono), monospace',
+            fontSize: '1rem',
+            fontWeight: 600,
             color: 'var(--mu-text)',
             letterSpacing: '-0.02em',
+            whiteSpace: 'nowrap',
           }}>
             無限 Mugen
           </span>
@@ -81,12 +85,12 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
       </div>
 
       {/* CENTER - search */}
-      <div style={{ display: 'flex', justifyContent: 'center', width: '300px', flexShrink: 0 }}>
+      <div style={{ display: 'flex', justifyContent: 'center', flex: '0 1 300px', minWidth: 0 }}>
         <SearchBar />
       </div>
 
       {/* RIGHT - nav links + GitHub */}
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.1rem' }}>
+      <div className="navbar-right" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.1rem' }}>
         <nav className="navbar-links" style={{ display: 'flex', alignItems: 'center', gap: '0.1rem' }}>
           {links.map((l) => {
             const active = pathname.startsWith(l.match)
@@ -96,11 +100,9 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
                 href={l.href}
                 style={{
                   padding: '0.3rem 0.65rem',
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: '0.65rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
+                  
+                  fontSize: '0.9rem',
+                  fontWeight: 500,
                   color: active ? 'var(--mu-text)' : 'var(--mu-muted)',
                   textDecoration: 'none',
                   borderBottom: active ? '2px solid var(--mu-red)' : '2px solid transparent',
@@ -119,6 +121,10 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
             )
           })}
         </nav>
+
+        <Link href="/docs/getting-started/installation" className="btn btn--solid navbar-links" style={{ marginLeft: '0.75rem', order: 2, padding: '0.4rem 1.1rem' }}>
+          Get started
+        </Link>
 
         <a
           href="https://github.com/MugenFramework/Mugen"

@@ -1,0 +1,70 @@
+/* Schematics: the screen stays pinned while scrolling walks through the steps */
+.dojo { background: var(--mu-bg); scroll-margin-top: var(--navbar-height); }
+.dojo a { color: var(--mu-red); white-space: nowrap; }
+.dojo__pin { position: sticky; top: var(--navbar-height); height: calc(100svh - var(--navbar-height)); display: grid; grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); }
+.dojo__side { display: flex; flex-direction: column; gap: 1.5rem; min-height: 0; padding: 2rem; border-right: 1px solid var(--mu-border); overflow-y: auto; }
+
+.dojo__rail { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; }
+.dojo__rail button { display: grid; gap: 0.35rem; padding: 0.35rem 0; background: none; border: 0; text-align: left; color: var(--mu-muted); font: 500 0.85rem var(--font-sans), sans-serif; cursor: pointer; }
+.dojo__rail button::before { content: ''; grid-area: 1 / 1; height: 2px; background: var(--mu-border); }
+.dojo__rail i { grid-area: 1 / 1; height: 2px; background: var(--mu-red); transform-origin: left; transition: transform 0.25s; }
+.dojo__rail button:hover, .dojo__rail button[aria-current] { color: var(--mu-text); }
+
+.dojo__head, .dojo__caption { animation: dojo-in 0.35s ease-out; }
+.dojo__head h2 { margin: 0 0 0.75rem; font: 900 1.9rem/1.1 var(--font-display), sans-serif; letter-spacing: -0.025em; }
+.dojo__head p, .dojo__caption p { margin: 0; color: var(--mu-muted); }
+.dojo__caption { margin-top: auto; padding: 1.25rem; background: var(--mu-surface2); border-left: 3px solid var(--mu-red); }
+.dojo__caption h3 { margin: 0 0 0.35rem; font: 900 1.15rem var(--font-display), sans-serif; }
+.dojo__skip { font: 0.75rem var(--font-mono), monospace; }
+.dojo__steps { display: flex; gap: 4px; margin-top: 0.75rem; }
+.dojo__steps button { flex: 1; height: 16px; padding: 0; border: 0; cursor: pointer; background: linear-gradient(var(--mu-border), var(--mu-border)) center / 100% 3px no-repeat; }
+.dojo__steps button[aria-current] { background-image: linear-gradient(var(--mu-red), var(--mu-red)); }
+
+.dojo__stage { min-width: 0; min-height: 0; overflow-x: auto; overflow-y: hidden; }
+.iso { display: block; width: 100%; height: 100%; animation: dojo-in 0.5s ease-out; font-family: var(--font-mono), monospace; text-transform: uppercase; }
+
+/* Line-art isometric: three flat tones per solid, thin strokes */
+.iso { --top: #1b1a1a; --left: #141313; --right: #0f0e0e; --line: #77716f; --faint: #262323; }
+.iso .solid polygon, .iso .solid path, .iso .solid ellipse { stroke: var(--line); stroke-width: 1; stroke-linejoin: round; transition: fill 0.35s, stroke 0.35s; }
+.iso .top { fill: var(--top); }
+.iso .left { fill: var(--left); }
+.iso .right { fill: var(--right); }
+.iso .mark { fill: none; stroke: var(--line); stroke-width: 1.4; transition: stroke 0.35s; }
+.iso .dot { fill: var(--line); stroke: none; transition: fill 0.35s; }
+.iso .dashed { fill: none; stroke: #4d4846; stroke-dasharray: 3 4; }
+.iso .grid { fill: none; stroke: var(--faint); }
+
+.iso .node { cursor: pointer; outline: none; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.iso .node:hover, .iso .node:focus-visible { --line: #f3eee5; }
+.iso .node.is-live { --line: #d8d2cd; }
+.iso .node.is-focus { --top: #f3eee5; --left: #cbc5bd; --right: #a8a29b; --line: #6d6762; transform: translateY(-10px); }
+.iso .node.is-focus .mark { stroke: #17120f; }
+.iso .node.is-focus .dot { fill: #17120f; }
+.iso .masked .cell polygon { fill: var(--mu-red); stroke: #5c0f1c; }
+
+.iso .wire { fill: none; stroke: #4d4846; stroke-width: 1; }
+.iso .wire.is-live { stroke: var(--mu-red); }
+.iso .port { fill: #8d8785; }
+.iso .packet { fill: var(--mu-red); }
+
+.iso .leader { stroke: #5c5755; stroke-width: 1; }
+.iso .name { fill: #e8e2dc; font-size: 13px; text-anchor: middle; }
+.iso .kicker { fill: #8d8785; font-size: 10.5px; text-anchor: middle; }
+.iso .chip { fill: var(--mu-red); }
+.iso .is-focus .name { fill: #fff; font-weight: 600; }
+
+@keyframes dojo-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 900px) {
+  .dojo__pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .dojo__side { display: contents; }
+  .dojo__rail, .dojo__head p, .dojo__skip { display: none; }
+  .dojo__head { grid-row: 1; padding: 1rem 1.25rem; }
+  .dojo__head h2 { margin: 0; font-size: 1.3rem; }
+  .dojo__stage { grid-row: 2; }
+  .dojo__caption { grid-row: 3; margin: 0; max-height: 40svh; overflow-y: auto; border-left: 0; border-top: 3px solid var(--mu-red); }
+  .iso { width: 760px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dojo * { animation: none !important; transition: none !important; }
+}

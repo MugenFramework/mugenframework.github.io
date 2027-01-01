@@ -39,63 +39,14 @@ export function CommandsNav({ agent }: { agent: 'demon' | 'tengu' }) {
   const backHref = `/docs/agents/${agent}`
 
   return (
-    <div style={{
-      marginBottom: '2rem',
-      paddingBottom: '1rem',
-      borderBottom: '1px solid var(--mu-border)',
-    }}>
-      {/* Back link */}
-      <div style={{ marginBottom: '0.75rem' }}>
-        <Link
-          href={backHref}
-          style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: '0.6rem',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'var(--mu-muted)',
-            textDecoration: 'none',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.3rem',
-          }}
-        >
-          <span style={{ fontSize: '0.7rem' }}>{'<-'}</span>
-          {agent === 'demon' ? 'Demon' : 'Tengu'}
-        </Link>
-      </div>
-
-      {/* Pills */}
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '0.4rem',
-      }}>
-        {groups.map((g) => {
-          const active = normalized === g.href.replace(/\/$/, '')
-          return (
-            <Link
-              key={g.href}
-              href={g.href}
-              style={{
-                padding: '0.25rem 0.65rem',
-                fontFamily: "'Space Mono', monospace",
-                fontSize: '0.6rem',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                border: active ? '1px solid var(--mu-red)' : '1px solid var(--mu-border)',
-                color: active ? 'var(--mu-red)' : 'var(--mu-muted)',
-                background: active ? 'var(--mu-red-dim)' : 'transparent',
-                borderRadius: '2px',
-                transition: 'color 0.15s, border-color 0.15s',
-              }}
-            >
-              {g.title}
-            </Link>
-          )
-        })}
+    <div className="cmds">
+      <Link href={backHref}>← {agent === 'demon' ? 'Demon' : 'Tengu'}</Link>
+      <div>
+        {groups.map((g) => (
+          <Link key={g.href} href={g.href} className="btn" aria-current={normalized === g.href.replace(/\/$/, '') ? 'page' : undefined}>
+            {g.title}
+          </Link>
+        ))}
       </div>
     </div>
   )
