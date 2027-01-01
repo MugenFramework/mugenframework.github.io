@@ -37,7 +37,7 @@ export default function Home() {
               <span>MUGEN</span>
               <img src="/logomugen-hero.png" alt="" />
             </div>
-            <h1 className="h-display">Command without limits.</h1>
+            <h1 className="h-display">Open source Havoc, season two.</h1>
             <p className="top__lede">
               Mugen is a fork of Havoc (GPL-3.0), extended with the Tengu Linux agent, a Python module API, and additional post-exploitation tooling.
             </p>
