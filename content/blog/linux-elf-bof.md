@@ -298,7 +298,7 @@ gcc -c -fno-stack-protector -o memscan.o memscan.c
 inline-execute /path/to/memscan.o int:8191
 ```
 
-![memscan BOF live output on Spotify](/bof-tengu.png)
+![memscan BOF live output on Spotify](/screenshots/bof-tengu.png)
 
 Live output from a running Spotify process. The Bearer tokens at `0x7f44...` and `0x7f45...` addresses are live OAuth tokens sitting in the heap - valid, usable, extracted in one BOF execution with no ptrace, no process suspension, nothing in `ps`.
 
