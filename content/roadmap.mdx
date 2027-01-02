@@ -18,7 +18,7 @@ This is a living document. Nothing here is a commitment.
 ### Core / framework
 
 - [x] Full Havoc -> Mugen rebrand - manga theme, `import mugen`, `import havoc` compatibility shim
-- [x] Themes - Mugen (sakura) + Havoc Classic (Dracula), navbar switch, QSettings persistence
+- [x] Themes - Mugen (sakura) + Havoc Classic (Dracula), **Theme** menu switch, QSettings persistence
 - [x] Agent ID prefixes:
 
 ```
@@ -208,7 +208,7 @@ v0.2 makes the framework **operational for multiple operators**: shared teamserv
 - [x] Remove Map View - drop the geolocation map (ip-api.com); unused in operations and leaks the operator IP to a third party
 - [x] Split console reuse - split view reuses real session consoles (history, tasks, input)
 
-> Operator attribution, presence, agent timeline, and multi-teamserver moved to [v0.3](#v03---the-girl-downstairs-in-development).
+> Multi-teamserver remains [v0.3](#v03---the-girl-downstairs-in-development). Timeline, attribution, menubar icons, and graph topology ship on the develop branch ahead of the v0.3.0 tag.
 
 ### Networking (agent right-click)
 
@@ -254,8 +254,15 @@ git checkout develop/v0.3/the-girl-downstairs
 
 ### Tier B (0.3.0 or 0.3.1)
 
-- [ ] Operator attribution, presence, agent timeline
-- [ ] Sidebar navigation
+**Operator UX** (landed on `develop/v0.3/the-girl-downstairs`)
+
+- [x] **Dashboard removed** - counts live in the session table and Ops; no separate Dashboard tab
+- [x] **Operator attribution** - shared Demon/Tengu consoles show which operator ran a command; teamserver chat login/logout
+- [x] **Ops timeline** - global and per-agent operator events (`View → Ops → Timeline`)
+- [x] **Menubar icons** - SVG→PNG glyphs on Mugen / View / Attack / Theme / Help ([`client-main-nav.md`](https://github.com/MugenFramework/Mugen/blob/develop/v0.3/the-girl-downstairs/docs/architecture/client-main-nav.md) on GitHub)
+- [x] **Session graph topology** - confirmed vs observed/broken pivot links, listener protocol on direct edges ([`session-graph-topology.md`](https://github.com/MugenFramework/Mugen/blob/develop/v0.3/the-girl-downstairs/docs/architecture/session-graph-topology.md))
+- [x] **Theme readability** - Mugen and Havoc palettes and table selections tuned for contrast (health column, selections)
+- [ ] Sidebar navigation (workspace design; classic menubar stays primary)
 - [ ] Demon flat PIC ([PIC.md](https://github.com/MugenFramework/Mugen/blob/develop/v0.3/the-girl-downstairs/payloads/Demon/docs/PIC.md))
 - [ ] Per-session key exchange (profile/version gate)
 

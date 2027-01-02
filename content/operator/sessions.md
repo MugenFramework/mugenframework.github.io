@@ -124,7 +124,27 @@ All matching is case-insensitive and partial. Clearing the filter instantly rest
 
 ## Session graph
 
-**View → Session View → Graph** shows a visual map of all sessions with their parent/child relationships (useful for SMB pivots and lateral movement chains).
+**View → Session View → Graph** shows every session and how it relates to listeners and pivots (SMB chains, lateral movement).
+
+### Link styles
+
+| Style | Meaning |
+|-------|---------|
+| Green solid | Direct check-in to a listener (confirmed) |
+| Purple solid | Pivot with parent and child both in the graph (confirmed) |
+| Yellow dashed | Observed link (parent not loaded yet, or child pending check-in) |
+| Red dash-dot | Pivot disconnect reported by the agent |
+
+### Edge labels
+
+Pills on links stay readable on the dark canvas:
+
+- Direct: `listener [PROTOCOL]` (e.g. `frieren [HTTPS]`)
+- Pivot confirmed: `pivot · confirmed`
+- Pivot observed: `pivot · observed → <parent>` or `pivot · pending · <child>`
+- Pivot lost: `pivot · lost`
+
+Full wire fields and behaviour: [session-graph-topology.md](https://github.com/MugenFramework/Mugen/blob/develop/v0.3/the-girl-downstairs/docs/architecture/session-graph-topology.md) in the Mugen repo.
 
 ## Desktop notifications
 

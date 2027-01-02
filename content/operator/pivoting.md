@@ -89,4 +89,6 @@ No commands are needed on the Demon side - relay happens transparently once the 
 
 ## Session graph
 
-**View -> Session Graph** shows the full chain visually with parent/child arrows between pivot sessions.
+**View → Session View → Graph** shows the full chain with parent/child links. Confirmed pivots are purple; a yellow dashed edge means the parent session is not in the graph yet or the child has not checked in. When an agent reports a broken pivot, the child node grays out and the edge shows `pivot · lost`.
+
+See [Sessions — Session graph](/docs/operator/sessions#session-graph) for the full legend and label patterns.

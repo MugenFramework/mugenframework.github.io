@@ -212,7 +212,7 @@ Strings do not appear in plaintext in the binary. `strings` on the binary output
 
 The v0.1 client ships with a full set of operator UI features built on top of the Havoc base:
 
-**Theme switcher** - Mugen dark theme (sakura pink accent, ink black background) and Havoc Classic (Dracula), switchable from the navbar, persisted across sessions via QSettings.
+**Theme switcher** - Mugen dark theme (sakura pink accent, ink black background) and Havoc Classic (Dracula), switchable from the **Theme** menu, persisted across sessions via QSettings.
 
 **Dashboard** - four stat cards (Tengu Live, Demon Live, Dead, Total), last 8 credentials, last 8 downloads. Updated every second.
 
