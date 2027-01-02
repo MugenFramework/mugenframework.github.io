@@ -130,6 +130,6 @@ All matching is case-insensitive and partial. Clearing the filter instantly rest
 
 Mugen shows a system tray notification whenever a new agent checks in. The notification displays the agent type, username, hostname, and external IP. Requires a running notification daemon (supported on all major Linux desktop environments).
 
-## Dashboard
+## Ops (not Dashboard)
 
-**View → Dashboard** shows live counts of active Tengu, active Demon, dead agents, and total sessions, updated every second. Also includes recent credentials and recent downloads tables.
+The v0.1 Dashboard tab was removed in v0.3.1. Use the **session table** for live counts and **View → Ops** for credentials, downloads, tasks, timeline, and callbacks.
