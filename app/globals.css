@@ -181,3 +181,31 @@ body {
   color: rgba(138, 138, 138, 0.95);
 }
 
+
+/* click-to-enlarge: on hover the frame is marked at two corners and a glint cuts across */
+.zoom { position: relative; display: block; max-width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.zoom:focus-visible { outline: 2px solid var(--mu-red); outline-offset: 12px; }
+.zoom img { transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.zoom::before { content: ''; position: absolute; inset: -10px; pointer-events: none; opacity: 0; scale: 1.03; transition: opacity 0.3s, scale 0.3s;
+  --h: linear-gradient(var(--mu-red) 0 0); background: var(--h) left top / 34px 2px, var(--h) left top / 2px 34px, var(--h) right bottom / 34px 2px, var(--h) right bottom / 2px 34px; background-repeat: no-repeat; }
+.zoom::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.35) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat; }
+.zoom__tag { position: absolute; right: 14px; bottom: 14px; z-index: 1; padding: 0.4rem 0.8rem; background: var(--mu-red); color: #fff; font: 700 0.72rem var(--font-button), monospace; letter-spacing: 0.06em; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); opacity: 0; translate: 0 8px; transition: opacity 0.25s, translate 0.25s; }
+.zoom:is(:hover, :focus-visible)::before { opacity: 1; scale: 1; }
+.zoom:is(:hover, :focus-visible)::after { background-position: -50% 0; transition: background-position 0.8s ease; }
+.zoom:is(:hover, :focus-visible) img { translate: 0 -4px; }
+.zoom:is(:hover, :focus-visible) .zoom__tag { opacity: 1; translate: 0 0; }
+@media (hover: none) { .zoom__tag { opacity: 0.92; translate: 0 0; font-size: 0.62rem; right: 6px; bottom: 6px; } }
+
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1.5rem; border: 0; cursor: pointer; color: var(--mu-text); background: radial-gradient(closest-side, rgba(255, 34, 68, 0.12), transparent) center / 120% 120%, #fff; }
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto; gap: 1rem; place-items: safe center; overflow: auto; animation: lightbox-in 0.25s ease-out; }
+.lightbox img { max-width: 100%; max-height: calc(100dvh - 8rem); object-fit: contain; border-radius: 8px; box-shadow: 0 40px 90px -30px rgba(193, 31, 53, 0.4), 0 12px 32px -12px rgba(23, 18, 15, 0.35); animation: lightbox-cut 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lightbox__slash { position: fixed; left: -10vw; right: -10vw; top: 50%; height: 36px; rotate: -7deg; pointer-events: none; background: url('/blade.svg') 0 0 / 100% 100% no-repeat; animation: lightbox-slash 0.5s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+.lightbox__bar { position: sticky; left: 0; display: flex; align-items: center; justify-content: center; gap: 1.25rem; max-width: calc(100vw - 3rem); font-size: 0.85rem; color: var(--mu-muted); }
+.lightbox__bar .btn { flex: none; }
+@keyframes lightbox-in { from { opacity: 0; } }
+@keyframes lightbox-cut { from { clip-path: inset(50% 0); scale: 0.97; } to { clip-path: inset(0); } }
+@keyframes lightbox-slash { 0% { clip-path: inset(0 100% 0 0); } 55% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0 0 0 100%); opacity: 0; } }
+html:has(.lightbox[open]) { overflow: hidden; }
+/* phones: fitting the width barely enlarges anything, so show it bigger and let it be dragged */
+@media (max-width: 700px) { .lightbox img { width: 250vw; max-width: none; max-height: none; } .lightbox__bar { flex-direction: column; gap: 0.75rem; text-align: center; justify-self: start; width: calc(100vw - 3rem); } }
+@media (prefers-reduced-motion: reduce) { .zoom::before, .zoom::after, .zoom img, .zoom__tag { transition: none !important; } .lightbox[open], .lightbox img { animation: none; } .lightbox__slash { display: none; } }

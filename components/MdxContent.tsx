@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import rehypePrettyCode from 'rehype-pretty-code'
+import { Zoom } from './Zoom'
 import { CodeBlock } from './CodeBlock'
 import { slugify } from '@/lib/headings'
 
@@ -26,12 +27,13 @@ const baseComponents = {
       <table {...props} />
     </div>
   ),
-  img: ({ alt, src, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <span className="figure">
-      {/* Markdown images carry no dimensions: 0 plus auto sizing keeps their natural size */}
-      <Image {...props} src={String(src)} alt={alt ?? ''} width={0} height={0} style={{ width: String(src).endsWith('.svg') ? '72px' : 'auto', height: 'auto' }} />
-    </span>
-  ),
+  img: ({ alt, src, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    const url = String(src)
+    const icon = url.endsWith('.svg')
+    // Markdown images carry no dimensions: 0 plus auto sizing keeps their natural size
+    const image = <Image {...props} src={url} alt={alt ?? ''} width={0} height={0} style={{ width: icon ? '72px' : 'auto', height: 'auto' }} />
+    return <span className="figure">{icon ? image : <Zoom src={url} alt={alt ?? ''}>{image}</Zoom>}</span>
+  },
 }
 
 const rehypePrettyCodeOptions = {

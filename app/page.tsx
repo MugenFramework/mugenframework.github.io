@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { Schematics } from '@/components/Schematics'
+import { Zoom } from '@/components/Zoom'
 import { CodeBlock } from '@/components/CodeBlock'
 import { Footer } from '@/components/Footer'
 import { Rows } from '@/components/Rows'
@@ -56,8 +57,30 @@ export default function Home() {
         </div>
 
         <figure className="shot">
-          <Image src="/screenshots/SMB-Pivot.png" loading="eager" width={1918} height={1038} alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console" />
+          <Zoom src="/screenshots/SMB-Pivot.png" alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console">
+            <Image src="/screenshots/SMB-Pivot.png" loading="eager" width={1918} height={1038} alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console" />
+          </Zoom>
         </figure>
+
+        <section className="home-wrap why">
+          <div>
+            <h2 className="h-page">Why Mugen exists</h2>
+            <p>
+              <a href="https://github.com/HavocFramework/Havoc" target="_blank" rel="noopener noreferrer">Havoc</a>, by C5pider and its contributors, gave the community a C2 it could read, learn from and extend. Its authors now build a professional edition.
+            </p>
+            <p>
+              Mugen carries on from the last public GPL-3.0 code, so an open source path stays available. It is an independent community project, not affiliated with the Havoc team, and not meant to compete with their professional work.
+            </p>
+          </div>
+          <dl>
+            <dt>Linux, too</dt>
+            <dd>Tengu, a new agent written in C, next to the Demon inherited from Havoc.</dd>
+            <dt>More ways out</dt>
+            <dd>DNS and DNS-over-HTTPS listeners alongside HTTP(S).</dd>
+            <dt>Built for a team</dt>
+            <dd>Loot, aliases, notes and tasks shared through the teamserver.</dd>
+          </dl>
+        </section>
 
         <section className="home-wrap">
           <Rows rows={features} />
