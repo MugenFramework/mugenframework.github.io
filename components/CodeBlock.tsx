@@ -2,10 +2,10 @@
 
 import { useState, useRef } from 'react'
 
-export function CodeBlock({ children, style, ...props }: React.HTMLAttributes<HTMLPreElement>) {
+export function CodeBlock({ children, style, ...props }: React.HTMLAttributes<HTMLPreElement> & { 'data-language'?: string }) {
   const [copied, setCopied] = useState(false)
   const ref = useRef<HTMLPreElement>(null)
-  const lang = (props as any)['data-language'] as string | undefined
+  const lang = props['data-language']
 
   function copy() {
     const text = ref.current?.innerText ?? ''

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 export type BlogHeroConfig = {
   src: string
   alt: string
@@ -21,7 +22,7 @@ export function BlogPostHero({
   return (
     <header className="blog-post-hero">
       <div className="blog-post-hero__frame">
-        <img src={config.src} alt={config.alt} className="blog-post-hero__img" />
+        <Image src={config.src} alt={config.alt} width={1600} height={800} preload className="blog-post-hero__img" />
         <div className="blog-post-hero__shade" aria-hidden />
         <div className="blog-post-hero__overlay">
           {config.badge && <span className="blog-post-hero__badge">{config.badge}</span>}

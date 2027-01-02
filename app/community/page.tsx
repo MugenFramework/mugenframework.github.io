@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Navbar } from '@/components/Navbar'
 import { PageHead } from '@/components/PageHead'
 import { Footer } from '@/components/Footer'
@@ -40,7 +41,7 @@ export default function CommunityPage() {
           <h2 className="h-page">Maintainers</h2>
           {maintainers.map((m) => (
             <article key={m.login} className="maintainer">
-              <img src={`https://github.com/${m.login}.png?size=240`} alt={m.name} width={120} height={120} />
+              <Image src={`https://github.com/${m.login}.png?size=240`} alt={m.name} width={120} height={120} />
               <div>
                 <h3>{m.name}</h3>
                 <small>{m.role}</small>

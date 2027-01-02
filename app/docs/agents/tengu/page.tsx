@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { DocsLayout } from '@/components/DocsLayout'
 import { MdxContent } from '@/components/MdxContent'
 import { AgentTabView } from '@/components/AgentTabView'
@@ -48,7 +49,7 @@ export default async function TenguPage() {
     <DocsLayout>
       <PageHead title="Tengu" mark="TENGU">
         <p>Agent for Linux.</p>
-        <img src="/tengu.svg" alt="" className="head__mask" />
+        <Image src="/tengu.svg" alt="" width={240} height={280} loading="eager" className="head__mask" />
       </PageHead>
       <div className="doc">
         <div className="doc__main">

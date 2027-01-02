@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu } from 'lucide-react'
@@ -69,7 +70,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle?: () => void }) {
             flexShrink: 0,
           }}
         >
-          <img src="/logomugen-hero.png" alt="Mugen" style={{ height: '30px', width: 'auto', filter: 'brightness(0)' }} />
+          <Image src="/logomugen-hero.png" alt="Mugen" width={409} height={610} loading="eager" style={{ height: '30px', width: 'auto', filter: 'brightness(0)' }} />
           <span style={{
             fontFamily: 'var(--font-mono), monospace',
             fontSize: '1rem',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { search, type SearchItem } from '@/lib/search-index'
 
@@ -142,7 +142,7 @@ export function SearchBar() {
               color: 'var(--mu-muted)',
               fontFamily: 'var(--font-mono), monospace',
             }}>
-              No results for "{query}"
+              No results for &quot;{query}&quot;
             </div>
           ) : (
             results.map((item, i) => (

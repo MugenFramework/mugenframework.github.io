@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import rehypePrettyCode from 'rehype-pretty-code'
@@ -9,7 +10,7 @@ function getTextId(children: React.ReactNode, seen: Record<string, number>): str
     if (typeof node === 'string') return node
     if (Array.isArray(node)) return node.map(extract).join('')
     if (node && typeof node === 'object' && 'props' in node)
-      return extract((node as any).props?.children)
+      return extract((node.props as { children?: React.ReactNode }).children)
     return ''
   })(children)
   const base = slugify(text)
@@ -25,9 +26,10 @@ const baseComponents = {
       <table {...props} />
     </div>
   ),
-  img: ({ alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
+  img: ({ alt, src, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     <span className="figure">
-      <img {...props} alt={alt ?? ''} style={typeof props.src === 'string' && props.src.endsWith('.svg') ? { width: '72px' } : undefined} />
+      {/* Markdown images carry no dimensions: 0 plus auto sizing keeps their natural size */}
+      <Image {...props} src={String(src)} alt={alt ?? ''} width={0} height={0} style={{ width: String(src).endsWith('.svg') ? '72px' : 'auto', height: 'auto' }} />
     </span>
   ),
 }
@@ -60,7 +62,7 @@ export async function MdxContent({ source }: { source: string }) {
           mdxOptions: {
             format: 'md',
             remarkPlugins: [remarkGfm],
-            rehypePlugins: [[rehypePrettyCode as any, rehypePrettyCodeOptions]],
+            rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
           },
         }}
       />

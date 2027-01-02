@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { Schematics } from '@/components/Schematics'
@@ -35,7 +36,7 @@ export default function Home() {
             </div>
             <div className="top__mark" aria-hidden="true">
               <span>MUGEN</span>
-              <img src="/logomugen-hero.png" alt="" />
+              <Image src="/logomugen-hero.png" alt="" width={409} height={610} preload />
             </div>
             <h1 className="h-display">Open source Havoc, season two.</h1>
             <p className="top__lede">
@@ -55,7 +56,7 @@ export default function Home() {
         </div>
 
         <figure className="shot">
-          <img src="/screenshots/SMB-Pivot.png" width={1918} height={1038} alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console" />
+          <Image src="/screenshots/SMB-Pivot.png" loading="eager" width={1918} height={1038} alt="Mugen client: a Tengu session, two Demon sessions linked by an SMB pivot, and the Demon console" />
         </figure>
 
         <section className="home-wrap">

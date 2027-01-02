@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { DocsLayout } from '@/components/DocsLayout'
 import Link from 'next/link'
 import { PageHead } from '@/components/PageHead'
@@ -53,7 +54,7 @@ export default function AgentsPage() {
       <div className="agents">
         {agents.map((a) => (
           <section key={a.name} className="agent">
-            <img src={a.mask} alt="" className="agent__mask" />
+            <Image src={a.mask} alt="" width={240} height={280} loading="eager" className="agent__mask" />
             <div>
               <h2>{a.name}</h2>
               <small>{a.os}</small>
