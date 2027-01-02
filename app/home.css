@@ -8,9 +8,13 @@
 .top__mark::before { content: ''; position: absolute; z-index: -1; top: 50%; left: 50%; width: min(60rem, 100vw); aspect-ratio: 1.6; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255, 34, 68, 0.16), rgba(255, 34, 68, 0.06) 55%, transparent); pointer-events: none; }
 .top__mark span { font: 900 clamp(4.5rem, 18vw, 15rem)/0.9 var(--font-display), sans-serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px #e3b9c0; }
 .top__mark img { position: relative; z-index: 1; height: clamp(11rem, 36vh, 22rem); width: auto; filter: brightness(0); animation: top-in 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.top__mark::after { content: ''; position: absolute; left: -10vw; right: -10vw; top: 52%; height: 2px; background: var(--mu-red); transform: rotate(-7deg); animation: top-slash 0.7s 0.4s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.top__mark::after { content: ''; position: absolute; left: -10vw; right: -10vw; top: calc(52% - 23px); height: clamp(22px, 3.6vw, 36px); transform: rotate(-7deg);
+  background: linear-gradient(105deg, transparent 30%, #fff 50%, transparent 70%) -40% 0 / 20% 100% no-repeat, url('/blade.svg') 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url('/blade.svg') 0 0 / 100% 100% no-repeat; mask: url('/blade.svg') 0 0 / 100% 100% no-repeat;
+  animation: top-slash 0.6s 0.4s cubic-bezier(0.7, 0, 0.2, 1) backwards, glint 5s 1.4s ease-in-out infinite; }
 @keyframes top-in { from { opacity: 0; transform: translateY(24px); } }
-@keyframes top-slash { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes top-slash { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes glint { 0% { background-position: -40% 0, 0 0; } 30%, 100% { background-position: 140% 0, 0 0; } }
 .top__lede { max-width: 38rem; margin: 1.25rem 0 2rem; color: var(--mu-muted); font-size: 1.1rem; }
 .top__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .top__release { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; margin-top: 2.5rem; font: 0.75rem var(--font-mono), monospace; }
